@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.XueshengchengjiDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.XueshengchengjiEntity" id="xueshengchengjiMap">
+        <result property="xuehao" column="xuehao"/>
+        <result property="xueshengxingming" column="xueshengxingming"/>
+        <result property="banji" column="banji"/>
+        <result property="pingshichengji" column="pingshichengji"/>
+        <result property="qimochengji" column="qimochengji"/>
+        <result property="baifenzhi" column="baifenzhi"/>
+        <result property="zongchengji" column="zongchengji"/>
+        <result property="jidian" column="jidian"/>
+        <result property="jiaoshigonghao" column="jiaoshigonghao"/>
+        <result property="jiaoshixingming" column="jiaoshixingming"/>
+        <result property="tupian" column="tupian"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.XueshengchengjiVO" >
+		SELECT * FROM xueshengchengji  xueshengchengji         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.XueshengchengjiVO" >
+		SELECT  xueshengchengji.* FROM xueshengchengji  xueshengchengji 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.XueshengchengjiView" >
+
+		SELECT  xueshengchengji.* FROM xueshengchengji  xueshengchengji 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.XueshengchengjiView" >
+		SELECT * FROM xueshengchengji  xueshengchengji <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+    <select id="selectValue" resultType="map" >
+        SELECT ${params.xColumn}, ROUND(sum(${params.yColumn}),1) total FROM xueshengchengji
+        <where> 1=1 ${ew.sqlSegment}</where>
+        group by ${params.xColumn}
+    </select>
+
+    <select id="selectTimeStatValue" resultType="map" >
+        <if test = 'params.timeStatType == "日"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y-%m-%d') ${params.xColumn}, sum(${params.yColumn}) total FROM xueshengchengji
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y-%m-%d')
+        </if>
+        <if test = 'params.timeStatType == "月"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y-%m') ${params.xColumn}, sum(${params.yColumn}) total FROM xueshengchengji
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y-%m')
+        </if>
+        <if test = 'params.timeStatType == "年"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y') ${params.xColumn}, sum(${params.yColumn}) total FROM xueshengchengji
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y')
+        </if>
+    </select>
+
+    <select id="selectGroup" resultType="map" >
+        SELECT ${params.column} , count(1) total FROM xueshengchengji
+        <where> 1=1 ${ew.sqlSegment}</where>
+        group by ${params.column}
+    </select>
+
+    <select id="zongchengjiSectionStat" resultType="map" >
+        SELECT '0至59' as zongchengji,case when t.0至59 is null then 0 else t.0至59 end total
+        from
+        (select
+        sum(case when zongchengji &lt;= 59 then 1 else 0 end) as 0至59,        sum(case when zongchengji >= 60 and zongchengji &lt;= 70 then 1 else 0 end) as 60至70,        sum(case when zongchengji >= 70 and zongchengji &lt;= 80 then 1 else 0 end) as 70至80,        sum(case when zongchengji >= 80 and zongchengji &lt;= 90 then 1 else 0 end) as 80至90,        sum(case when zongchengji >= 90 then 1 else 0 end) as 90至100        from xueshengchengji
+        <where> 1=1 ${ew.sqlSegment}</where>
+        ) t
+        union all
+        SELECT '60至70' as zongchengji,case when t.60至70 is null then 0 else t.60至70 end total
+        from
+        (select
+        sum(case when zongchengji &lt;= 59 then 1 else 0 end) as 0至59,        sum(case when zongchengji >= 60 and zongchengji &lt;= 70 then 1 else 0 end) as 60至70,        sum(case when zongchengji >= 70 and zongchengji &lt;= 80 then 1 else 0 end) as 70至80,        sum(case when zongchengji >= 80 and zongchengji &lt;= 90 then 1 else 0 end) as 80至90,        sum(case when zongchengji >= 90 then 1 else 0 end) as 90至100        from xueshengchengji
+        <where> 1=1 ${ew.sqlSegment}</where>
+        ) t
+        union all
+        SELECT '70至80' as zongchengji,case when t.70至80 is null then 0 else t.70至80 end total
+        from
+        (select
+        sum(case when zongchengji &lt;= 59 then 1 else 0 end) as 0至59,        sum(case when zongchengji >= 60 and zongchengji &lt;= 70 then 1 else 0 end) as 60至70,        sum(case when zongchengji >= 70 and zongchengji &lt;= 80 then 1 else 0 end) as 70至80,        sum(case when zongchengji >= 80 and zongchengji &lt;= 90 then 1 else 0 end) as 80至90,        sum(case when zongchengji >= 90 then 1 else 0 end) as 90至100        from xueshengchengji
+        <where> 1=1 ${ew.sqlSegment}</where>
+        ) t
+        union all
+        SELECT '80至90' as zongchengji,case when t.80至90 is null then 0 else t.80至90 end total
+        from
+        (select
+        sum(case when zongchengji &lt;= 59 then 1 else 0 end) as 0至59,        sum(case when zongchengji >= 60 and zongchengji &lt;= 70 then 1 else 0 end) as 60至70,        sum(case when zongchengji >= 70 and zongchengji &lt;= 80 then 1 else 0 end) as 70至80,        sum(case when zongchengji >= 80 and zongchengji &lt;= 90 then 1 else 0 end) as 80至90,        sum(case when zongchengji >= 90 then 1 else 0 end) as 90至100        from xueshengchengji
+        <where> 1=1 ${ew.sqlSegment}</where>
+        ) t
+        union all
+        SELECT '90至100' as zongchengji,case when t.90至100 is null then 0 else t.90至100 end total
+        from
+        (select
+        sum(case when zongchengji &lt;= 59 then 1 else 0 end) as 0至59,        sum(case when zongchengji >= 60 and zongchengji &lt;= 70 then 1 else 0 end) as 60至70,        sum(case when zongchengji >= 70 and zongchengji &lt;= 80 then 1 else 0 end) as 70至80,        sum(case when zongchengji >= 80 and zongchengji &lt;= 90 then 1 else 0 end) as 80至90,        sum(case when zongchengji >= 90 then 1 else 0 end) as 90至100        from xueshengchengji
+        <where> 1=1 ${ew.sqlSegment}</where>
+        ) t
+    </select>
+
+
+
+</mapper>

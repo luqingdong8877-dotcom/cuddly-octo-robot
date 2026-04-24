@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.PingjiayufankuiDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.PingjiayufankuiEntity" id="pingjiayufankuiMap">
+        <result property="kechengdaima" column="kechengdaima"/>
+        <result property="kechengmingcheng" column="kechengmingcheng"/>
+        <result property="kechengfenlei" column="kechengfenlei"/>
+        <result property="jiaoshigonghao" column="jiaoshigonghao"/>
+        <result property="jiaoshixingming" column="jiaoshixingming"/>
+        <result property="xuehao" column="xuehao"/>
+        <result property="xueshengxingming" column="xueshengxingming"/>
+        <result property="tupian" column="tupian"/>
+        <result property="pingjiashijian" column="pingjiashijian"/>
+        <result property="pingjianeirong" column="pingjianeirong"/>
+        <result property="pingfen" column="pingfen"/>
+        <result property="yijianfankui" column="yijianfankui"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.PingjiayufankuiVO" >
+		SELECT * FROM pingjiayufankui  pingjiayufankui         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.PingjiayufankuiVO" >
+		SELECT  pingjiayufankui.* FROM pingjiayufankui  pingjiayufankui 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.PingjiayufankuiView" >
+
+		SELECT  pingjiayufankui.* FROM pingjiayufankui  pingjiayufankui 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.PingjiayufankuiView" >
+		SELECT * FROM pingjiayufankui  pingjiayufankui <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+
+</mapper>
